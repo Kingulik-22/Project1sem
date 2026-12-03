@@ -1,2 +1,3 @@
-﻿  Source.cpp
+﻿  math_trener.cpp
+C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final\Project_final\math_trener.cpp(83,1): warning C4715: switchChoser: значение возвращается не при всех путях выполнения
   Project_final.vcxproj -> C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final\x64\Debug\Project_final.exe
