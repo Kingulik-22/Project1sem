@@ -4,8 +4,10 @@ C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\
       C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\tinyexpr.h(43,11):
       Этот член будет пропущен конструктором, установленным по умолчанию, или оператором назначения копии или перемещения
   
-C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\Source.cpp(176,13): warning C4244: инициализация: преобразование "double" в "int", возможна потеря данных
-C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\Source.cpp(140,6): warning C4101: ansver: неиспользованная локальная переменная
-C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\Source.cpp(97,1): warning C4715: inputValue: значение возвращается не при всех путях выполнения
-C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\Source.cpp(134,1): warning C4715: switchChoise: значение возвращается не при всех путях выполнения
+C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\Source.cpp(147,6): warning C4101: ansver: неиспользованная локальная переменная
+C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\Source.cpp(196,13): warning C4244: инициализация: преобразование "double" в "int", возможна потеря данных
+C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\Source.cpp(223,13): warning C4244: инициализация: преобразование "double" в "int", возможна потеря данных
+C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\Source.cpp(233,45): warning C4267: аргумент: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\Source.cpp(142,1): warning C4715: switchChoise: значение возвращается не при всех путях выполнения
+C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\Project_final2\Source.cpp(104,1): warning C4715: inputValue: значение возвращается не при всех путях выполнения
   Project_final2.vcxproj -> C:\Users\Student\Desktop\1-RUP9-12 Butusov Kirill\Project_final2\x64\Debug\Project_final2.exe

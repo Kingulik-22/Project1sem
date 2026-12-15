@@ -2,6 +2,7 @@
 #include <Windows.h>
 #include <random>
 #include <string>
+#include <sstream>
 
 #include "tinyexpr.h"
 
@@ -13,8 +14,10 @@ int random(int from, int to);
 int showMenu();
 int inputValue(std::string text, int value);
 int switchChoise(int value);
+std::string generationLineFoGenerator(int hazard, int mode);
 bool generationExersize(int hazard);
 int generationSeries(int hazard);
+bool equationGeneration(int hazard);
 void showStatistic();
 
 int main() {
@@ -22,12 +25,16 @@ int main() {
 	SetConsoleOutputCP(65001);
 
 
+	equationGeneration(2);
+
+
+
 	int value;
 	int returnCode;
 	
 	while (true) {
 		showMenu();
-		value = inputValue("Выбор", 0);
+		value = inputValue("Выбор: ", 0);
 		returnCode = switchChoise(value);
 		//std::cout << returnCode;	
 		if (returnCode == 1000) {
@@ -64,7 +71,7 @@ int inputValue(std::string text, int value) {
 	// переменная value ибозначает ограничения ввода
 	if (value == 0)
 	{
-		std::cout << text << ": ";
+		std::cout << text;
 		int value;
 		if (std::cin >> value) {
 			return(value);
@@ -108,6 +115,7 @@ int switchChoise(int value) {
 		system("cls");
 		lastScore = generationSeries(inputValue("Cложность", 1));
 		series = 10;
+		system("cls");
 		showStatistic();
 		break;
 	case 3:
@@ -133,15 +141,21 @@ int switchChoise(int value) {
 	}
 }
 
-bool generationExersize(int hazard) {
-	//std::cout << "В разработке";
+std::string generationLineFoGenerator(int hazard, int mode) {
 	std::string line = "";
 	int lastAdd = random(1, 10);
 	int ansver;
 	line = line + std::to_string(lastAdd);
-	
+
 	for (hazard; hazard != 0; --hazard) {
-		int sign = random(1, 4);
+		int sign = 0;
+		if (mode == 0) {
+			sign = random(1, 4);
+		}
+		else if (mode == 1)
+		{
+			sign = random(1, 2);
+		}
 		int addInt = 0;
 		switch (sign)
 		{
@@ -171,11 +185,17 @@ bool generationExersize(int hazard) {
 		lastAdd = addInt;
 		line += std::to_string(addInt);
 	}
-	std::cout << line << std::endl;
+	return(line);
+}
+
+bool generationExersize(int hazard) {
+	//std::cout << "В разработке";
+	std::string line = generationLineFoGenerator(hazard, 0);
+	std::cout << line ;
 	int error;
 	int result = te_interp(line.c_str(), &error);
 	
-	if (result == inputValue("Ответ", 0)) {
+	if (result == inputValue(" = ", 0)) {
 		std::cout << "верно" << std::endl << std::endl;
 		return(true);
 	}
@@ -195,6 +215,73 @@ int generationSeries(int hazard) {
 	return(score);
 }
 
+
+// "Желательно"
+bool equationGeneration(int hazard) {
+	std::string line = generationLineFoGenerator(hazard, 1);
+	int error;
+	int result = te_interp(line.c_str(), &error);
+
+	std::istringstream iss(line);          // 1. Создаём поток из строки
+	std::vector<std::string> tokens;      // 2. Вектор для результатов
+	std::string token;                    // 3. Временная переменная для одного токена
+
+	while (iss >> token) {                // 4. Читаем по одному слову
+		tokens.push_back(token);          // 5. Добавляем в вектор
+	}
+
+	int whereIsX = random(0, tokens.size() / 2 - 1) * 2;
+	
+	std::string replsedNum = tokens[whereIsX];
+	tokens[whereIsX] = "X";
+
+
+	line = tokens[0];
+	tokens.erase(tokens.begin());
+	for (std::string i : tokens) {
+		line += " " + i;
+	}
+
+	
+	line += " = " + std::to_string(result);
+
+	std::cout << line << std::endl;
+	
+	if (result == inputValue("X = ", 0)) {
+		std::cout << "верно" << std::endl << std::endl;
+		return(true);
+	}
+	else
+	{
+		std::cout << "не верно" << std::endl << std::endl;
+		return(false);
+	}
+	
+
+
+}
+
+
 void showStatistic() {
-	std::cout << "Счёт: " << lastScore << "/" << series << " примеров решено" << std::endl << std::endl;
+	std::cout << "Счёт: " << lastScore << "/" << series << " примеров решено" << std::endl;
+
+	// "Желательно"
+	short grade;
+	if (lastScore >= series * 0.9)
+	{
+		grade = 5;
+	}
+	else if (lastScore >= series * 0.7)
+	{
+		grade = 4;
+	}
+	else if (lastScore >= series * 0.5)
+	{
+		grade = 3;
+	}
+	else
+	{
+		grade = 2;
+	}
+	std::cout << 100 / series * lastScore << "% - оценка: " << grade << std::endl << std::endl;
 }
