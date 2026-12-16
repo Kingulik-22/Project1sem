@@ -18,15 +18,12 @@ std::string generationLineFoGenerator(int hazard, int mode);
 bool generationExersize(int hazard);
 int generationSeries(int hazard);
 bool equationGeneration(int hazard);
+int generationEquationSeries(int hazard);
 void showStatistic();
 
 int main() {
 	SetConsoleCP(65001);
 	SetConsoleOutputCP(65001);
-
-
-	equationGeneration(2);
-
 
 
 	int value;
@@ -62,8 +59,10 @@ int showMenu() {
 	std::cout << "Математический тренажёр" << std::endl
 		<< "1.Решить пример" << std::endl
 		<< "2.Серия из 10 примеров" << std::endl
-		<< "3.Последний результат серии" << std::endl
-		<< "4.Выход" << std::endl;
+		<< "3.Решить уравнение" << std::endl
+		<< "4.Серия из 10 уравнений" << std::endl
+		<< "5.Последний результат серии" << std::endl
+		<< "6.Выход" << std::endl;
 	return(1);
 }
 
@@ -120,9 +119,21 @@ int switchChoise(int value) {
 		break;
 	case 3:
 		system("cls");
-		showStatistic();
+		lastScore = equationGeneration(inputValue("Cложность", 1));
+		series = 1;
 		break;
 	case 4:
+		system("cls");
+		lastScore = generationEquationSeries(inputValue("Cложность", 1));
+		series = 10;
+		system("cls");
+		showStatistic();
+		break;
+	case 5:
+		system("cls");
+		showStatistic();
+		break;
+	case 6:
 		system("cls");
 		return(1000);
 		break;
@@ -247,18 +258,23 @@ bool equationGeneration(int hazard) {
 
 	std::cout << line << std::endl;
 	
-	if (result == inputValue("X = ", 0)) {
+	if (std::stoi(replsedNum) == inputValue("X = ", 0)) {
 		std::cout << "верно" << std::endl << std::endl;
 		return(true);
 	}
 	else
 	{
-		std::cout << "не верно" << std::endl << std::endl;
+		std::cout << "не верно" << std::endl << result << std::endl;
 		return(false);
 	}
-	
+}
 
-
+int generationEquationSeries(int hazard) {
+	int score = 0;
+	for (int i = 10; i > 0; i--) {
+		score += equationGeneration(hazard);
+	}
+	return(score);
 }
 
 
