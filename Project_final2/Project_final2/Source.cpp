@@ -299,5 +299,11 @@ void showStatistic() {
 	{
 		grade = 2;
 	}
-	std::cout << 100 / series * lastScore << "% - оценка: " << grade << std::endl << std::endl;
+	if (series != 0) {
+		std::cout << 100 / series * lastScore << "% - оценка: " << grade << std::endl << std::endl;
+	}
+	else
+	{
+		std::cout << "0% - оценка: " << grade << std::endl << std::endl;
+	}
 }
